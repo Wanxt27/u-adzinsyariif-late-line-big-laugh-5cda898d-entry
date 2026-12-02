@@ -9,7 +9,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The excuse: straight-faced, believable, with a sharper twist.
+// The excuse: straight-faced and believable — the bed, not the
+// worker, is the one that filed the paperwork.
 const EXCUSE =
   "My alarm rang, I hit snooze, and my bed immediately filed for overtime — management approved it before I even woke up.";
 
@@ -44,6 +45,16 @@ function checkLine(line: string, where: string): void {
   }
   if (!line.toLowerCase().includes("overtime")) {
     throw new Error(`${where}: line must keep the overtime twist`);
+  }
+  if (!line.toLowerCase().includes("my bed")) {
+    throw new Error(
+      `${where}: line must keep the bed as the one filing for overtime`,
+    );
+  }
+  if (!line.startsWith("My alarm")) {
+    throw new Error(
+      `${where}: line must open on the late-for-work excuse`,
+    );
   }
   if (!line.toLowerCase().includes("management approved it")) {
     throw new Error(
